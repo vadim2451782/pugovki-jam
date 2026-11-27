@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Банка пуговиц — мини-игра «Пуговок»</title>
+  <meta name="description" content="Банка пуговиц — короткая мини-игра программы лояльности «Пуговки»: бросай пуговки в банку, соединяй одинаковые и собирай золотую. До 18 пуговок за партию." />
+  <meta name="theme-color" content="#FFFDF7" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236260C6'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23D2D0FF'/%3E%3Ccircle cx='24' cy='32' r='4.4' fill='%231F2742'/%3E%3Ccircle cx='40' cy='32' r='4.4' fill='%231F2742'/%3E%3Cpath d='M20 32c4 5 20 5 24 0' fill='none' stroke='%23FFFDF7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/merge.css" />
+</head>
+<body>
+  <svg class="mg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="29" fill="#E8623E" stroke="#C94B2E" stroke-width="4" />
+        <circle cx="32" cy="32" r="21" fill="#FFF4DF" stroke="#E8623E" stroke-width="3.6" />
+        <circle cx="24" cy="27" r="3.1" fill="#1F2742" />
+        <circle cx="40" cy="27" r="3.1" fill="#1F2742" />
+        <path d="M24 38c4 5 12 5 16 0" fill="none" stroke="#1F2742" stroke-width="3.1" stroke-linecap="round" />
+        <path d="M15 17c3-4 7-6 12-7" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55" />
+      </symbol>
+      <symbol id="i-pushkin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#FED78C" stroke="#1F2742" stroke-width="2" />
+        <circle cx="8.7" cy="12" r="1.7" fill="#1F2742" />
+        <circle cx="15.3" cy="12" r="1.7" fill="#1F2742" />
+        <path d="M8.7 12h6.6" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M7.2 7.2c2-1.7 4-2.3 6.2-2.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".6" />
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M6 4h9v13.2A3.8 3.8 0 0 1 11.2 21H8.8A2.8 2.8 0 0 1 6 18.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <path d="M15 7h1.6a2.4 2.4 0 0 1 0 4.8H15" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M6 4h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4L20.5 12z" fill="currentColor" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /><rect x="13.6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5.4a5 5 0 0 1-10 0z" fill="currentColor" /><path d="M7 5H4v2.4A3.6 3.6 0 0 0 7.6 11M17 5h3v2.4A3.6 3.6 0 0 1 16.4 11" fill="none" stroke="currentColor" stroke-width="2" /><path d="M9.4 14h5.2v3H9.4zM7.4 20.5h9.2V18H7.4z" fill="currentColor" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="7.8" r="1.3" fill="currentColor" /><path d="M12 11v5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+    </defs>
+  </svg>
+
+  <div class="mg-app" id="app">
+    <div class="mg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="mg-screen mg-screen--menu is-active" data-screen="menu" id="screenMenu" aria-label="Меню игры">
+      <header class="mg-top">
+        <div class="mg-brand" aria-label="Пуговки — мини-игра">
+          <span class="mg-brand__word">пуг<svg class="mg-brand__o" aria-hidden="true"><use href="#i-mark"></use></svg>вки</span>
+          <span class="mg-brand__tag">мини-игра</span>
+        </div>
+        <div class="mg-top__actions">
+          <div class="mg-chip mg-chip--wallet" title="Демо-баланс пуговок">
+            <svg class="mg-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+            <b data-wallet>50</b>
+          </div>
+          <button class="mg-icon-btn" id="btnSoundMenu" type="button" aria-label="Выключить звук" aria-pressed="true">
+            <svg class="mg-ico" aria-hidden="true"><use href="#i-sound"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="mg-menu">
+        <div class="mg-hero">
+          <span class="mg-deco mg-deco--a" style="--c:#E8623E;--s:48px;--x:74%;--y:0%;--r:-14deg" aria-hidden="true"></span>
+          <span class="mg-deco mg-deco--b" style="--c:#6260C6;--s:34px;--x:90%;--y:22%;--r:12deg" aria-hidden="true"></span>
+          <span class="mg-deco mg-deco--c" style="--c:#FED78C;--s:24px;--x:72%;--y:27%;--r:-6deg" aria-hidden="true"></span>
+          <span class="mg-deco mg-deco--d" style="--c:#7FC8A9;--s:17px;--x:86%;--y:47%;--r:18deg" aria-hidden="true"></span>
+          <p class="mg-kicker">программа лояльности «Пуговки»</p>
+          <h1 class="mg-hero__title">Банка<br /><em>пуговиц</em></h1>
+          <p class="mg-hero__lead">Бросай пуговки в банку. Две одинаковые встретятся — станет одна, но больше.</p>
+        </div>
+
+        <div class="mg-play-card">
+          <div class="mg-play-card__math">
+            <div><small>Попытка</small><b>10 <span>пуговок</span></b></div>
+            <svg class="mg-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <div><small>До</small><b class="mg-play-card__win">18 <span>пуговок</span></b></div>
+          </div>
+          <button class="mg-btn mg-btn--primary mg-btn--xl" id="btnPlay" type="button">
+            <span class="mg-btn__icon"><svg class="mg-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            <span class="mg-btn__text"><b>Играть</b><small id="playSub">10 пуговок · партия 1–3 минуты</small></span>
+            <span class="mg-btn__chev">›</span>
+          </button>
+          <button class="mg-btn mg-btn--ghost mg-btn--sm" id="btnHowto" type="button">
+            <svg class="mg-ico" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>Как играть</span>
+          </button>
+        </div>
+
+        <section class="mg-rewards" aria-label="Награды за очки">
+          <div class="mg-rewards__head">
+            <h2>Награда за очки</h2>
+            <span>порог · пуговки</span>
+          </div>
+          <ol class="mg-rewards__list">
+            <li><b>200</b><i>→</i><strong>3</strong></li>
+            <li><b>450</b><i>→</i><strong>7</strong></li>
+            <li class="is-best"><b>700</b><i>→</i><strong>18</strong></li>
+          </ol>
+        </section>
+
+        <div class="mg-note-card">
+          <span class="mg-note-card__icon" aria-hidden="true"><svg class="mg-ico"><use href="#i-info"></use></svg></span>
+          <p><b>Без рекламы и платежей.</b> Демо-баланс хранится на этом устройстве; в программе «Пуговки» пополнение и начисление делает сама программа.</p>
+        </div>
+
+        <p class="mg-menu-stats" id="menuStats" hidden></p>
+        <p class="mg-best-line">Лучший результат: <b id="menuBest">0</b></p>
+      </main>
+
+      <footer class="mg-foot">
+        <span>Демо-баланс <i>·</i> <button class="mg-link" id="btnTopUp" type="button">+50</button></span>
+        <span>Onest · «Пуговки»</span>
+      </footer>
+    </section>
+
+    <section class="mg-screen mg-screen--game" data-screen="game" id="screenGame" aria-label="Игра">
+      <header class="mg-hud">
+        <button class="mg-icon-btn" id="btnPause" type="button" aria-label="Пауза">
+          <svg class="mg-ico" aria-hidden="true"><use href="#i-pause"></use></svg>
+        </button>
+        <div class="mg-hud__score">
+          <small>Очки</small>
+          <b id="hudScore">0</b>
+        </div>
+        <div class="mg-hud__spacer"></div>
+        <div class="mg-hud__next">
+          <small>Дальше</small>
+          <b id="hudNext">пуговка</b>
+        </div>
+        <div class="mg-chip mg-chip--wallet">
+          <svg class="mg-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b data-wallet>40</b>
+        </div>
+        <button class="mg-icon-btn" id="btnSoundGame" type="button" aria-label="Выключить звук" aria-pressed="true">
+          <svg class="mg-ico" aria-hidden="true"><use href="#i-sound"></use></svg>
+        </button>
+      </header>
+
+      <div class="mg-stage" id="mgStage">
+        <canvas id="mgCanvas" aria-label="Банка с пуговицами"></canvas>
+        <div class="mg-tier-chip" id="hudTier"></div>
+      </div>
+
+      <footer class="mg-game-foot">
+        <p class="mg-hint" id="gameHint">Тапни по банке — пуговка упадёт туда</p>
+        <div class="mg-best-chip"><svg class="mg-ico" aria-hidden="true"><use href="#i-cup"></use></svg><b id="hudBest">0</b></div>
+      </footer>
+    </section>
+
+    <section class="mg-screen mg-screen--result" data-screen="result" id="screenResult" aria-label="Результат">
+      <main class="mg-result">
+        <p class="mg-kicker">Партия завершена</p>
+        <h2 class="mg-result__title" id="resultTitle">Плотная банка!</h2>
+        <p class="mg-result__sub" id="resultSub">Хороший результат: банка собрана плотно.</p>
+
+        <div class="mg-reward-big">
+          <svg class="mg-reward-big__ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b id="resultReward">7</b>
+          <span id="resultRewardUnit">пуговок</span>
+        </div>
+
+        <div class="mg-result-grid">
+          <div><small>Очки</small><b id="resultScore">0</b></div>
+          <div><small>Пуговка</small><b id="resultLevel">—</b></div>
+          <div><small>Рекорд</small><b id="resultBest">0</b></div>
+          <div><small>Баланс</small><b id="resultBalance">54</b><i id="resultBalanceBefore">было 50</i></div>
+        </div>
+
+        <button class="mg-btn mg-btn--primary mg-btn--xl" id="btnReplay" type="button">
+          <span class="mg-btn__icon"><svg class="mg-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <span class="mg-btn__text"><b>Играть ещё</b><small id="replaySub">10 пуговок · ещё одна партия</small></span>
+        </button>
+        <p class="mg-demo-note" id="resultDemoNote" hidden>
+          Не хватает пуговок. <button class="mg-link" id="btnTopUpResult" type="button">Взять демо +50</button>
+        </p>
+        <button class="mg-btn mg-btn--ghost" id="btnMenu" type="button">В меню</button>
+        <p class="mg-result__fine">Попытка стоит 10 пуговок. Награда начисляется один раз за партию.</p>
+      </main>
+    </section>
+
+    <div class="mg-modal" id="howtoModal" hidden>
+      <div class="mg-modal__card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+        <button class="mg-modal__close mg-icon-btn" id="btnHowtoClose" type="button" aria-label="Закрыть">
+          <svg class="mg-ico" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <p class="mg-kicker">Правила за 20 секунд</p>
+        <h2 id="howtoTitle">Как собрать банку</h2>
+        <ol class="mg-steps">
+          <li><span>1</span><div><b>Бросай</b><small>Тапни по банке — пуговка упадёт в это место.</small></div></li>
+          <li><span>2</span><div><b>Соединяй</b><small>Две одинаковые пуговки касаются — становится одна, на размер больше.</small></div></li>
+          <li><span>3</span><div><b>Не переполни</b><small>Держи пуговки ниже пунктира. Верх банки — конец партии.</small></div></li>
+          <li><span>4</span><div><b>Забери пуговки</b><small>200 / 450 / 700 очков → 3 / 7 / 18 пуговок. Попытка стоит 10.</small></div></li>
+        </ol>
+        <button class="mg-btn mg-btn--primary" id="btnHowtoStart" type="button">Начать за 10</button>
+        <button class="mg-btn mg-btn--plain" id="btnHowtoDone" type="button">Понятно</button>
+      </div>
+    </div>
+
+    <div class="mg-modal" id="pauseModal" hidden>
+      <div class="mg-modal__card mg-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <p class="mg-kicker">Передышка</p>
+        <h2 id="pauseTitle">Пауза</h2>
+        <p class="mg-modal__text">Очки: <b id="pauseScore">0</b></p>
+        <button class="mg-btn mg-btn--primary" id="btnResume" type="button">Продолжить</button>
+        <button class="mg-btn mg-btn--ghost" id="btnPauseExit" type="button">Выйти в меню</button>
+        <p class="mg-modal__fine">Если выйти сейчас, попытка за 10 пуговок сгорит.</p>
+      </div>
+    </div>
+
+    <div class="mg-modal" id="exitModal" hidden>
+      <div class="mg-modal__card mg-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+        <p class="mg-kicker">Попытка уже оплачена</p>
+        <h2 id="exitTitle">Выйти в меню?</h2>
+        <p class="mg-modal__text">Награда за эту партию не начислится, 10 пуговок не вернутся.</p>
+        <button class="mg-btn mg-btn--danger" id="btnExitConfirm" type="button">Да, выйти</button>
+        <button class="mg-btn mg-btn--plain" id="btnExitStay" type="button">Остаться</button>
+      </div>
+    </div>
+
+    <div class="mg-toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="mg-confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <noscript><div class="mg-noscript">Для игры нужен JavaScript.</div></noscript>
+  <script type="module" src="./js/merge-main.js"></script>
+</body>
+</html>

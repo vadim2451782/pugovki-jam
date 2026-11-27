@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Нитка — мини-игра «Пуговок»</title>
+  <meta name="description" content="Нитка — короткая мини-игра программы лояльности «Пуговки»: проведи нитку через все пуговицы, сшей три фигуры за две минуты и забери до 12 пуговок." />
+  <meta name="theme-color" content="#FFFDF7" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E8623E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23FFF4DF'/%3E%3Ccircle cx='24' cy='29' r='4' fill='%231F2742'/%3E%3Ccircle cx='40' cy='29' r='4' fill='%231F2742'/%3E%3Cpath d='M20 38c6 6 18 6 24 0' fill='none' stroke='%23E8623E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/thread.css" />
+</head>
+<body>
+  <svg class="th-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="29" fill="#E8623E" stroke="#C94B2E" stroke-width="4" />
+        <circle cx="32" cy="32" r="21" fill="#FFF4DF" stroke="#E8623E" stroke-width="3.6" />
+        <circle cx="24" cy="27" r="3.1" fill="#1F2742" />
+        <circle cx="40" cy="27" r="3.1" fill="#1F2742" />
+        <path d="M24 38c4 5 12 5 16 0" fill="none" stroke="#1F2742" stroke-width="3.1" stroke-linecap="round" />
+        <path d="M15 17c3-4 7-6 12-7" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55" />
+      </symbol>
+      <symbol id="i-pushkin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#FED78C" stroke="#1F2742" stroke-width="2" />
+        <circle cx="8.7" cy="12" r="1.7" fill="#1F2742" />
+        <circle cx="15.3" cy="12" r="1.7" fill="#1F2742" />
+        <path d="M8.7 12h6.6" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M7.2 7.2c2-1.7 4-2.3 6.2-2.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4L20.5 12z" fill="currentColor" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /><rect x="13.6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="7.8" r="1.3" fill="currentColor" /><path d="M12 11v5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5.4a5 5 0 0 1-10 0z" fill="currentColor" /><path d="M7 5H4v2.4A3.6 3.6 0 0 0 7.6 11M17 5h3v2.4A3.6 3.6 0 0 1 16.4 11" fill="none" stroke="currentColor" stroke-width="2" /><path d="M9.4 14h5.2v3H9.4zM7.4 20.5h9.2V18H7.4z" fill="currentColor" /></symbol>
+      <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" /><path d="M9.8 19h4.4M10.6 21.5h2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+    </defs>
+  </svg>
+
+  <div class="th-app" id="app">
+    <div class="th-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="th-screen th-screen--menu is-active" data-screen="menu" id="screenMenu" aria-label="Меню игры">
+      <header class="th-top">
+        <div class="th-brand" aria-label="Пуговки — мини-игра">
+          <span class="th-brand__word">пуг<svg class="th-brand__o" aria-hidden="true"><use href="#i-mark"></use></svg>вки</span>
+          <span class="th-brand__tag">мини-игра</span>
+        </div>
+        <div class="th-top__actions">
+          <div class="th-chip th-chip--wallet" title="Демо-баланс пуговок">
+            <svg class="th-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+            <b data-wallet>50</b>
+          </div>
+          <button class="th-icon-btn" id="btnSoundMenu" type="button" aria-label="Выключить звук" aria-pressed="true">
+            <svg class="th-ico" aria-hidden="true"><use href="#i-sound"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="th-menu">
+        <div class="th-hero">
+          <p class="th-kicker">программа лояльности «Пуговки»</p>
+          <h1 class="th-hero__title">Нитка<br /><em>пуговиц</em></h1>
+          <p class="th-hero__lead">Одна нитка, все пуговицы. Проведи её через каждую — ровно один раз.</p>
+          <svg class="th-hero__line" viewBox="-10 -6 340 58" aria-hidden="true">
+            <path class="th-hero__thread-base" d="M6 32 C 40 8, 70 44, 106 26 S 170 6, 210 24 S 274 40, 314 20" />
+            <path class="th-hero__thread" d="M6 32 C 40 8, 70 44, 106 26 S 170 6, 210 24 S 274 40, 314 20" pathLength="100" />
+            <g class="th-hero__buttons">
+              <circle cx="6" cy="32" r="7" fill="#E8623E" stroke="#C94B2E" stroke-width="2" />
+              <circle cx="67.7" cy="29.5" r="6.4" fill="#F2A03D" stroke="#C5811F" stroke-width="2" />
+              <circle cx="128.9" cy="16.4" r="6.8" fill="#FED78C" stroke="#D9AE55" stroke-width="2" />
+              <circle cx="191.9" cy="17" r="6.4" fill="#7FC8A9" stroke="#549B7B" stroke-width="2" />
+              <circle cx="252.8" cy="36.2" r="7" fill="#6260C6" stroke="#4A489B" stroke-width="2" />
+              <circle cx="314" cy="20" r="6" fill="#E8623E" stroke="#C94B2E" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="th-play-card">
+          <div class="th-play-card__math">
+            <div><small>Попытка</small><b>10 <span>пуговок</span></b></div>
+            <svg class="th-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <div><small>До</small><b class="th-play-card__win">12 <span>пуговок</span></b></div>
+          </div>
+          <button class="th-btn th-btn--primary th-btn--xl" id="btnPlay" type="button">
+            <span class="th-btn__icon"><svg class="th-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            <span class="th-btn__text"><b>Сшить</b><small id="playSub">10 пуговок · 4 фигуры · 2,5 минуты</small></span>
+            <span class="th-btn__chev">›</span>
+          </button>
+          <button class="th-btn th-btn--ghost th-btn--sm" id="btnHowto" type="button">
+            <svg class="th-ico" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>Как играть</span>
+          </button>
+        </div>
+
+        <section class="th-rewards" aria-label="Награды за фигуры">
+          <div class="th-rewards__head">
+            <h2>Награда за фигуры</h2>
+            <span>фигуры · пуговки</span>
+          </div>
+          <ol class="th-rewards__list">
+            <li><b>1</b><i>→</i><strong>2</strong></li>
+            <li><b>2</b><i>→</i><strong>4</strong></li>
+            <li><b>3</b><i>→</i><strong>7</strong></li>
+            <li class="is-best"><b>4</b><i>→</i><strong>12</strong></li>
+          </ol>
+        </section>
+
+        <div class="th-note-card">
+          <span class="th-note-card__icon" aria-hidden="true"><svg class="th-ico"><use href="#i-info"></use></svg></span>
+          <p><b>Без рекламы и платежей.</b> Демо-баланс хранится на этом устройстве; в программе «Пуговки» пополнение и начисление делает сама программа.</p>
+        </div>
+
+        <p class="th-menu-stats" id="menuStats" hidden></p>
+        <p class="th-best-line">Лучший результат: <b id="menuBest">0/4</b></p>
+      </main>
+
+      <footer class="th-foot">
+        <span>Демо-баланс <i>·</i> <button class="th-link" id="btnTopUp" type="button">+50</button></span>
+        <span>Onest · «Пуговки»</span>
+      </footer>
+    </section>
+
+    <section class="th-screen th-screen--game" data-screen="game" id="screenGame" aria-label="Игра">
+      <header class="th-hud">
+        <button class="th-icon-btn" id="btnPause" type="button" aria-label="Пауза">
+          <svg class="th-ico" aria-hidden="true"><use href="#i-pause"></use></svg>
+        </button>
+        <div class="th-hud__figure">
+          <small>Фигура</small>
+          <b id="figureChip">1/3</b>
+        </div>
+        <div class="th-dots" aria-hidden="true">
+          <i data-figure-dot></i><i data-figure-dot></i><i data-figure-dot></i><i data-figure-dot></i>
+        </div>
+        <div class="th-hud__spacer"></div>
+        <div class="th-hud__timer">
+          <small>Время</small>
+          <b id="timerText">2:30</b>
+        </div>
+        <div class="th-chip th-chip--wallet">
+          <svg class="th-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b data-wallet>40</b>
+        </div>
+      </header>
+      <div class="th-timer"><span id="timerBar"></span></div>
+
+      <div class="th-figure-bar">
+        <div class="th-preview" aria-hidden="true">
+          <svg id="figurePreview" viewBox="0 0 100 100"></svg>
+        </div>
+        <div class="th-figure-text">
+          <b id="figureName">Дуга</b>
+          <span id="figureSub">7 пуговиц · первый стежок</span>
+        </div>
+        <button class="th-btn th-btn--hint" id="btnHint" type="button">
+          <svg class="th-ico" aria-hidden="true"><use href="#i-lamp"></use></svg>
+          <span>Подсказка</span>
+        </button>
+      </div>
+
+      <div class="th-stage" id="thStage">
+        <canvas id="thCanvas" aria-label="Полотно с пуговицами"></canvas>
+        <div class="th-banner" id="thBanner" hidden>
+          <b id="bannerTitle">Дуга</b>
+          <span id="bannerSub">Фигура 1 из 3</span>
+        </div>
+      </div>
+
+      <footer class="th-game-foot">
+        <p class="th-hint" id="hintText">Веди нитку через пуговицы</p>
+      </footer>
+    </section>
+
+    <section class="th-screen th-screen--result" data-screen="result" id="screenResult" aria-label="Результат">
+      <main class="th-result">
+        <p class="th-kicker">Партия завершена</p>
+        <h2 class="th-result__title" id="resultTitle">Почти вышивка</h2>
+        <p class="th-result__sub" id="resultSub">Две фигуры из трёх.</p>
+
+        <div class="th-reward-big">
+          <svg class="th-reward-big__ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b id="resultReward">4</b>
+          <span>пуговок</span>
+        </div>
+
+        <div class="th-result-grid">
+          <div><small>Фигуры</small><b id="resultFigures">2/4</b></div>
+          <div><small>Время</small><b id="resultTime">2:30</b></div>
+          <div><small>Рекорд</small><b id="resultBest">4/4</b></div>
+          <div><small>Баланс</small><b id="resultBalance">45</b><i id="resultBalanceBefore">было 50</i></div>
+        </div>
+
+        <button class="th-btn th-btn--primary th-btn--xl" id="btnReplay" type="button">
+          <span class="th-btn__icon"><svg class="th-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <span class="th-btn__text"><b>Сшить ещё</b><small id="replaySub">10 пуговок · ещё три фигуры</small></span>
+        </button>
+        <p class="th-demo-note" id="resultDemoNote" hidden>
+          Не хватает пуговок. <button class="th-link" id="btnTopUpResult" type="button">Взять демо +50</button>
+        </p>
+        <button class="th-btn th-btn--ghost" id="btnMenu" type="button">В меню</button>
+        <p class="th-result__fine">Попытка стоит 10 пуговок. Награда начисляется один раз за партию.</p>
+      </main>
+    </section>
+
+    <div class="th-modal" id="howtoModal" hidden>
+      <div class="th-modal__card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+        <button class="th-modal__close th-icon-btn" id="btnHowtoClose" type="button" aria-label="Закрыть">
+          <svg class="th-ico" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <p class="th-kicker">Правила за 20 секунд</p>
+        <h2 id="howtoTitle">Как шить ниткой</h2>
+        <ol class="th-steps">
+          <li><span>1</span><div><b>Начни с любой пуговицы</b><small>Коснись пуговицы — от неё потянется нитка.</small></div></li>
+          <li><span>2</span><div><b>Веди по пуговицам</b><small>Нитка соединяет только соседние пуговицы. Каждую — ровно один раз.</small></div></li>
+          <li><span>3</span><div><b>Сшей четыре фигуры</b><small>Дуга и три узора из пяти — на всё 2,5 минуты.</small></div></li>
+          <li><span>4</span><div><b>Забери пуговки</b><small>1/2/3/4 фигуры → 2/4/7/12 пуговок. Попытка стоит 10.</small></div></li>
+        </ol>
+        <button class="th-btn th-btn--primary" id="btnHowtoStart" type="button">Начать за 10</button>
+        <button class="th-btn th-btn--plain" id="btnHowtoDone" type="button">Понятно</button>
+      </div>
+    </div>
+
+    <div class="th-modal" id="pauseModal" hidden>
+      <div class="th-modal__card th-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <p class="th-kicker">Передышка</p>
+        <h2 id="pauseTitle">Пауза</h2>
+        <p class="th-modal__text">Фигуры: <b id="pauseFigures">0/4</b> · Осталось: <b id="pauseTime">2:30</b></p>
+        <button class="th-btn th-btn--primary" id="btnResume" type="button">Продолжить</button>
+        <button class="th-btn th-btn--ghost" id="btnPauseExit" type="button">Выйти в меню</button>
+        <p class="th-modal__fine">Если выйти сейчас, попытка за 10 пуговок сгорит.</p>
+      </div>
+    </div>
+
+    <div class="th-modal" id="exitModal" hidden>
+      <div class="th-modal__card th-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+        <p class="th-kicker">Попытка уже оплачена</p>
+        <h2 id="exitTitle">Выйти в меню?</h2>
+        <p class="th-modal__text">Награда за эту партию не начислится, 10 пуговок не вернутся.</p>
+        <button class="th-btn th-btn--danger" id="btnExitConfirm" type="button">Да, выйти</button>
+        <button class="th-btn th-btn--plain" id="btnExitStay" type="button">Остаться</button>
+      </div>
+    </div>
+
+    <div class="th-toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="th-confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <noscript><div class="th-noscript">Для игры нужен JavaScript.</div></noscript>
+  <script type="module" src="./js/thread-main.js"></script>
+</body>
+</html>

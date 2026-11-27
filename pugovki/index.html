@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Лопай пуговки — мини-игра «Пуговок»</title>
+  <meta name="description" content="Лопай пуговки — короткая мини-игра программы лояльности «Пуговки»: три раунда, честная экономика, до 14 пуговок за сессию." />
+  <meta name="theme-color" content="#FFFDF7" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23E8623E'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23FFF4DF'/%3E%3Ccircle cx='24' cy='27' r='3' fill='%231F2742'/%3E%3Ccircle cx='40' cy='27' r='3' fill='%231F2742'/%3E%3Cpath d='M24 38c4 5 12 5 16 0' fill='none' stroke='%231F2742' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/gamejam.css" />
+</head>
+<body>
+  <svg class="gj-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="29" fill="#E8623E" stroke="#C94B2E" stroke-width="4" />
+        <circle cx="32" cy="32" r="21" fill="#FFF4DF" stroke="#E8623E" stroke-width="3.6" />
+        <circle cx="24" cy="27" r="3.1" fill="#1F2742" />
+        <circle cx="40" cy="27" r="3.1" fill="#1F2742" />
+        <path d="M24 38c4 5 12 5 16 0" fill="none" stroke="#1F2742" stroke-width="3.1" stroke-linecap="round" />
+        <path d="M15 17c3-4 7-6 12-7" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55" />
+      </symbol>
+      <symbol id="i-pushkin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#FED78C" stroke="#1F2742" stroke-width="2" />
+        <circle cx="8.7" cy="12" r="1.7" fill="#1F2742" />
+        <circle cx="15.3" cy="12" r="1.7" fill="#1F2742" />
+        <path d="M8.7 12h6.6" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M7.2 7.2c2-1.7 4-2.3 6.2-2.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4L20.5 12z" fill="currentColor" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /><rect x="13.6" y="5" width="4.4" height="14" rx="2.2" fill="currentColor" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18V6L7.4 9.5z" fill="currentColor" /><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5.4a5 5 0 0 1-10 0z" fill="currentColor" /><path d="M7 5H4v2.4A3.6 3.6 0 0 0 7.6 11M17 5h3v2.4A3.6 3.6 0 0 1 16.4 11" fill="none" stroke="currentColor" stroke-width="2" /><path d="M9.4 14h5.2v3H9.4zM7.4 20.5h9.2V18H7.4z" fill="currentColor" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="7.8" r="1.3" fill="currentColor" /><path d="M12 11v5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+    </defs>
+  </svg>
+
+  <div class="gj-app" id="app">
+    <div class="gj-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="gj-screen gj-screen--menu is-active" data-screen="menu" id="screenMenu" aria-label="Меню игры">
+      <header class="gj-top">
+        <div class="gj-brand" aria-label="Пуговки — мини-игра">
+          <span class="gj-brand__word">пуг<svg class="gj-brand__o" aria-hidden="true"><use href="#i-mark"></use></svg>вки</span>
+          <span class="gj-brand__tag">мини-игра</span>
+        </div>
+        <div class="gj-top__actions">
+          <div class="gj-chip gj-chip--wallet" title="Демо-баланс пуговок">
+            <svg class="gj-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+            <b data-wallet>50</b>
+          </div>
+          <button class="gj-icon-btn" id="btnSoundMenu" type="button" aria-label="Выключить звук" aria-pressed="true">
+            <svg class="gj-ico" aria-hidden="true"><use href="#i-sound"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="gj-menu">
+        <div class="gj-hero">
+          <span class="gj-bubble gj-bubble--a" style="--c:#E8455E;--s:58px;--x:-3%;--y:24%;--r:-12deg" aria-hidden="true"><i></i><i></i></span>
+          <span class="gj-bubble gj-bubble--b" style="--c:#3B72D9;--s:38px;--x:85%;--y:17%;--r:8deg" aria-hidden="true"><i></i><i></i></span>
+          <span class="gj-bubble gj-bubble--c" style="--c:#2F9E5F;--s:30px;--x:77%;--y:40%;--r:14deg" aria-hidden="true"><i></i><i></i></span>
+          <span class="gj-bubble gj-bubble--d" style="--c:#E3A91F;--s:23px;--x:11%;--y:54%;--r:-6deg" aria-hidden="true"><i></i><i></i></span>
+          <span class="gj-bubble gj-bubble--e" style="--c:#8A5CD6;--s:17px;--x:92%;--y:56%;--r:18deg" aria-hidden="true"><i></i><i></i></span>
+          <p class="gj-kicker">программа лояльности «Пуговки»</p>
+          <h1 class="gj-hero__title">Лопай<br /><em>пуговки!</em></h1>
+          <p class="gj-hero__lead">Три коротких раунда. Собирай по три — забирай пуговки.</p>
+        </div>
+
+        <div class="gj-play-card">
+          <div class="gj-play-card__math">
+            <div><small>Попытка</small><b>10 <span>пуговок</span></b></div>
+            <svg class="gj-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <div><small>До</small><b class="gj-play-card__win">14 <span>пуговок</span></b></div>
+          </div>
+          <button class="gj-btn gj-btn--primary gj-btn--xl" id="btnPlay" type="button">
+            <span class="gj-btn__icon"><svg class="gj-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+            <span class="gj-btn__text"><b>Играть</b><small id="playSub">10 пуговок · 3 раунда</small></span>
+            <span class="gj-btn__chev">›</span>
+          </button>
+          <button class="gj-btn gj-btn--ghost gj-btn--sm" id="btnHowto" type="button">
+            <svg class="gj-ico" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>Как играть</span>
+          </button>
+        </div>
+
+        <section class="gj-rewards" aria-label="Награды за раунды">
+          <div class="gj-rewards__head">
+            <h2>За каждый раунд</h2>
+            <span>0 / 2 / 5 / 14</span>
+          </div>
+          <ol class="gj-rewards__list">
+            <li><span class="gj-rewards__round">1</span><b>2</b><small>пуговки</small></li>
+            <li><span class="gj-rewards__round">2</span><b>5</b><small>пуговок</small></li>
+            <li class="is-best"><span class="gj-rewards__round">3</span><b>14</b><small>пуговок</small></li>
+          </ol>
+        </section>
+
+        <div class="gj-note-card">
+          <span class="gj-note-card__icon" aria-hidden="true"><svg class="gj-ico"><use href="#i-info"></use></svg></span>
+          <p><b>Без рекламы и платежей.</b> Демо-баланс хранится на этом устройстве; в программе «Пуговки» пополнение и начисление делает сама программа.</p>
+        </div>
+
+        <p class="gj-menu-stats" id="menuStats" hidden></p>
+      </main>
+
+      <footer class="gj-foot">
+        <span>Демо-баланс <i>·</i> <button class="gj-link" id="btnTopUp" type="button">+50</button></span>
+        <span>Onest · «Пуговки»</span>
+      </footer>
+    </section>
+
+    <section class="gj-screen gj-screen--game" data-screen="game" id="screenGame" aria-label="Игра">
+      <header class="gj-hud">
+        <button class="gj-icon-btn" id="btnPause" type="button" aria-label="Пауза">
+          <svg class="gj-ico" aria-hidden="true"><use href="#i-pause"></use></svg>
+        </button>
+        <div class="gj-round-chip">
+          <small>Раунд</small>
+          <b><span id="hudRound">1</span><i>/3</i></b>
+        </div>
+        <div class="gj-hud__spacer"></div>
+        <div class="gj-chip gj-chip--wallet">
+          <svg class="gj-ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b data-wallet>40</b>
+        </div>
+        <button class="gj-icon-btn" id="btnSoundGame" type="button" aria-label="Выключить звук" aria-pressed="true">
+          <svg class="gj-ico" aria-hidden="true"><use href="#i-sound"></use></svg>
+        </button>
+      </header>
+
+      <div class="gj-stage-wrap" id="stageWrap">
+        <canvas id="gjCanvas" aria-label="Поле с пуговками"></canvas>
+        <div class="gj-round-intro" id="roundIntro" hidden>
+          <small id="roundIntroLabel">Раунд 1</small>
+          <b id="roundIntroName">Разминка</b>
+          <span id="roundIntroSub">Собери первые три</span>
+        </div>
+      </div>
+
+      <footer class="gj-game-foot">
+        <div class="gj-score"><small>Ходов</small><b id="hudShots">9</b></div>
+        <p class="gj-game-hint" id="gameHint">Отпусти палец выше пунктира</p>
+        <div class="gj-score gj-score--right"><small>Очки</small><b id="hudScore">0</b></div>
+      </footer>
+    </section>
+
+    <section class="gj-screen gj-screen--result" data-screen="result" id="screenResult" aria-label="Результат">
+      <main class="gj-result">
+        <p class="gj-kicker">Сессия завершена</p>
+        <h2 class="gj-result__title" id="resultTitle">Все три раунда!</h2>
+        <p class="gj-result__sub" id="resultSub">Отличная работа — забирай пуговки.</p>
+
+        <div class="gj-reward-big" id="resultRewardCard">
+          <svg class="gj-reward-big__ico" aria-hidden="true"><use href="#i-pushkin"></use></svg>
+          <b id="resultReward">14</b>
+          <span id="resultRewardUnit">пуговок</span>
+        </div>
+
+        <div class="gj-result-grid">
+          <div><small>Раундов</small><b id="resultRounds">3/3</b></div>
+          <div><small>Очки</small><b id="resultScore">0</b></div>
+          <div><small>Баланс</small><b id="resultBalance">54</b><i id="resultBalanceBefore">было 50</i></div>
+        </div>
+
+        <button class="gj-btn gj-btn--primary gj-btn--xl" id="btnReplay" type="button">
+          <span class="gj-btn__icon"><svg class="gj-ico" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <span class="gj-btn__text"><b>Играть ещё</b><small id="replaySub">10 пуговок · 3 раунда</small></span>
+        </button>
+        <p class="gj-demo-note" id="resultDemoNote" hidden>
+          Не хватает пуговок. <button class="gj-link" id="btnTopUpResult" type="button">Взять демо +50</button>
+        </p>
+        <button class="gj-btn gj-btn--ghost" id="btnMenu" type="button">В меню</button>
+        <p class="gj-result__fine">Попытка стоит 10 пуговок. Награда начисляется один раз за сессию.</p>
+      </main>
+    </section>
+
+    <div class="gj-modal" id="howtoModal" hidden>
+      <div class="gj-modal__card" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+        <button class="gj-modal__close gj-icon-btn" id="btnHowtoClose" type="button" aria-label="Закрыть">
+          <svg class="gj-ico" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <p class="gj-kicker">Правила за 20 секунд</p>
+        <h2 id="howtoTitle">Как лопать пуговки</h2>
+        <ol class="gj-steps">
+          <li><span>1</span><div><b>Целься</b><small>Веди пальцем по полю — пунктир покажет полёт.</small></div></li>
+          <li><span>2</span><div><b>Стреляй</b><small>Отпусти палец выше пунктирной линии. Ниже — выстрел отменится.</small></div></li>
+          <li><span>3</span><div><b>Собирай тройки</b><small>Три и больше одинаковых пуговок лопаются. Оторванные — падают.</small></div></li>
+          <li><span>4</span><div><b>Пройди три раунда</b><small>За 0/1/2/3 раунда — 0/2/5/14 пуговок. Попытка стоит 10.</small></div></li>
+        </ol>
+        <button class="gj-btn gj-btn--primary" id="btnHowtoStart" type="button">Начать за 10</button>
+        <button class="gj-btn gj-btn--plain" id="btnHowtoDone" type="button">Понятно</button>
+      </div>
+    </div>
+
+    <div class="gj-modal" id="pauseModal" hidden>
+      <div class="gj-modal__card gj-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <p class="gj-kicker">Передышка</p>
+        <h2 id="pauseTitle">Пауза</h2>
+        <p class="gj-modal__text">Раунд <b id="pauseRound">1</b> из 3 · Очки <b id="pauseScore">0</b></p>
+        <button class="gj-btn gj-btn--primary" id="btnResume" type="button">Продолжить</button>
+        <button class="gj-btn gj-btn--ghost" id="btnPauseExit" type="button">Выйти в меню</button>
+        <p class="gj-modal__fine">Если выйти сейчас, попытка за 10 пуговок сгорит.</p>
+      </div>
+    </div>
+
+    <div class="gj-modal" id="exitModal" hidden>
+      <div class="gj-modal__card gj-modal__card--compact" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+        <p class="gj-kicker">Попытка уже оплачена</p>
+        <h2 id="exitTitle">Выйти в меню?</h2>
+        <p class="gj-modal__text">Награда за эту сессию не начислится, 10 пуговок не вернутся.</p>
+        <button class="gj-btn gj-btn--danger" id="btnExitConfirm" type="button">Да, выйти</button>
+        <button class="gj-btn gj-btn--plain" id="btnExitStay" type="button">Остаться</button>
+      </div>
+    </div>
+
+    <div class="gj-toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="gj-confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <noscript><div class="gj-noscript">Для игры нужен JavaScript.</div></noscript>
+  <script type="module" src="./js/gamejam-main.js"></script>
+</body>
+</html>
