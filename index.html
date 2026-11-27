@@ -36,11 +36,11 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 960px; margin: 0 auto; }
-    .brand { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand { display: inline-flex; align-items: center; gap: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
     .mark {
-      width: 26px; height: 26px; border-radius: 50%; background: #E8623E; border: 3px solid #C94B2E;
+      width: 24px; height: 24px; border-radius: 50%; background: #E8623E; border: 3px solid #C94B2E;
       display: inline-flex; align-items: center; justify-content: center; color: #FFF4DF;
-      font-size: 13px; font-weight: 800; line-height: 1;
+      font-size: 12px; font-weight: 800; line-height: 1; margin: 0 3px;
     }
     .mark::before { content: '• •'; letter-spacing: 1px; transform: translateY(-1px); }
     h1 { margin: 26px 0 8px; font-size: clamp(30px, 5vw, 42px); line-height: 1.02; letter-spacing: -0.03em; }
@@ -87,7 +87,7 @@
     <h1>Три игры<br /><em>за выходные</em></h1>
     <p class="lead">
       Конкурсные прототипы для программы лояльности «Пуговки»: три разных механики,
-      каждая — на одну-две минуты. Открываются с телефона и с компьютера, без установки.
+      каждая — на одну–две с половиной минуты. Открываются с телефона и с компьютера, без установки.
     </p>
     <div class="grid">
       <a class="card" href="./pugovki/" style="--c:#E8623E">
